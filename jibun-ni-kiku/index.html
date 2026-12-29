@@ -1,370 +1,222 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" data-title-ja="自分に聞く｜1日1問、自分と向き合う質問日記" data-title-en="Jibun ni Kiku (自分に聞く) — One question a day, for iPhone">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>自分に聞く — Mukuma</title>
-<meta name="description" content="自分に聞く（Jibun ni Kiku） — 毎日ひとつの問いに、自分の答えを書き留める振り返りアプリ。">
+<title>自分に聞く｜1日1問、自分と向き合う質問日記</title>
+<meta name="description" content="自分に聞く（Jibun ni Kiku）は、毎日ひとつの問いに自分の言葉で答えるiPhoneアプリ。記録はiPhone内だけに保存。最初の7問は無料、買い切り¥980。">
+<link rel="canonical" href="https://mukuma.com/jibun-ni-kiku/">
+<meta name="apple-itunes-app" content="app-id=6769645780">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mukuma（無垢間）">
+<meta property="og:title" content="自分に聞く｜1日1問、自分と向き合う質問日記">
+<meta property="og:description" content="One question a day. Your own answer. Private, on your iPhone.">
+<meta property="og:url" content="https://mukuma.com/jibun-ni-kiku/">
+<meta property="og:image" content="https://mukuma.com/assets/og-jibun-ni-kiku.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<style>
-  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-  html{font-size:16px;-webkit-text-size-adjust:100%}
-  body{
-    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans",system-ui,-apple-system,sans-serif;
-    background:#FAF8F5;
-    color:#2C2C2A;
-    line-height:1.85;
-    padding:0 1.5rem 5rem;
-    max-width:640px;
-    margin:0 auto;
-    transition:background 0.3s,color 0.3s;
-  }
-
-  .topbar{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    padding:1.25rem 0;
-    margin-bottom:1.5rem;
-  }
-  .topbar-logo{
-    display:flex;
-    align-items:center;
-    gap:8px;
-    text-decoration:none;
-    color:inherit;
-  }
-  .topbar-logo:hover{opacity:0.7}
-  .topbar-mark{width:28px;height:28px;flex-shrink:0}
-  .topbar-mark svg path,.topbar-mark svg line{transition:stroke 0.3s}
-  .topbar-name{
-    font-family:"Hiragino Mincho ProN","Yu Mincho","MS PMincho",serif;
-    font-size:0.85rem;
-    font-weight:400;
-    letter-spacing:0.06em;
-    transition:color 0.3s;
-  }
-
-  .topbar-right{
-    display:flex;
-    align-items:center;
-    gap:0.5rem;
-  }
-
-  .lang-toggle{
-    display:flex;
-    align-items:center;
-    gap:0.125rem;
-  }
-  .lang-btn{
-    background:none;
-    border:none;
-    cursor:pointer;
-    padding:0.3rem 0.5rem;
-    font-family:inherit;
-    font-size:0.75rem;
-    letter-spacing:0.06em;
-    color:#B4B2A9;
-    transition:color 0.2s;
-    border-radius:3px;
-  }
-  .lang-btn:hover{color:#5F5E5A}
-  .lang-btn.active{color:#2C2C2A}
-  .lang-sep{
-    color:#B4B2A9;
-    font-size:0.7rem;
-    user-select:none;
-    transition:color 0.3s;
-  }
-
-  .theme-toggle{
-    width:32px;
-    height:32px;
-    border:none;
-    background:none;
-    cursor:pointer;
-    padding:0;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    border-radius:50%;
-    transition:background 0.2s;
-  }
-  .theme-toggle:hover{background:rgba(44,44,42,0.05)}
-  .theme-toggle svg{width:16px;height:16px;position:absolute;transition:opacity 0.4s ease,transform 0.4s ease}
-  .icon-sun{color:#888780;opacity:1;transform:rotate(0deg)}
-  .icon-moon{color:#888780;opacity:0;transform:rotate(-90deg)}
-
-  .brand{
-    text-align:center;
-    margin-top:2rem;
-    margin-bottom:3rem;
-  }
-  .brand h1{
-    font-family:"Hiragino Mincho ProN","Yu Mincho","MS PMincho",serif;
-    font-size:2rem;
-    font-weight:400;
-    letter-spacing:0.1em;
-    margin-bottom:0.75rem;
-    transition:color 0.3s;
-  }
-  .brand .tagline{
-    font-family:"Hiragino Mincho ProN","Yu Mincho","MS PMincho",serif;
-    font-size:0.95rem;
-    color:#5F5E5A;
-    letter-spacing:0.04em;
-    transition:color 0.3s;
-  }
-
-  .availability{
-    text-align:center;
-    margin-bottom:4rem;
-    padding:1.25rem 1.5rem;
-    background:rgba(44,44,42,0.025);
-    border-radius:6px;
-    transition:background 0.3s;
-  }
-  .availability-label{
-    font-family:"Hiragino Mincho ProN","Yu Mincho","MS PMincho",serif;
-    font-size:0.95rem;
-    color:#2C2C2A;
-    letter-spacing:0.04em;
-    margin-bottom:0.25rem;
-    transition:color 0.3s;
-  }
-  .app-store-badge-link{
-    display:inline-block;
-    margin-bottom:0.5rem;
-    transition:opacity 0.3s;
-  }
-  .app-store-badge-link:hover{ opacity:0.7; }
-  .app-store-badge{
-    height:40px;
-    width:auto;
-    display:block;
-  }
-  .availability-meta{
-    font-size:0.75rem;
-    color:#888780;
-    letter-spacing:0.06em;
-    transition:color 0.3s;
-  }
-
-  .description p{
-    font-size:0.95rem;
-    margin-bottom:1.25rem;
-    color:#444441;
-    transition:color 0.3s;
-  }
-  .description p:last-child{margin-bottom:0}
-
-  .stats{
-    text-align:center;
-    margin-top:3rem;
-    padding-top:2rem;
-    border-top:1px solid rgba(44,44,42,0.08);
-    transition:border-color 0.3s;
-  }
-  .stats-text{
-    font-family:"Hiragino Mincho ProN","Yu Mincho","MS PMincho",serif;
-    font-size:0.85rem;
-    color:#5F5E5A;
-    letter-spacing:0.1em;
-    transition:color 0.3s;
-  }
-
-  a{color:#5F5E5A;text-decoration:underline;text-underline-offset:2px;transition:color 0.3s}
-  a:hover{color:#2C2C2A}
-
-  .lang-content{display:none}
-  .lang-content.active{display:block}
-
-  .footer{
-    margin-top:5rem;
-    padding-top:2rem;
-    border-top:1px solid rgba(44,44,42,0.08);
-    text-align:center;
-    transition:border-color 0.3s;
-  }
-  .footer-links{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:1rem;
-    margin-bottom:0.75rem;
-    font-size:0.8rem;
-  }
-  .footer-links a{
-    color:#5F5E5A;
-    text-decoration:none;
-    letter-spacing:0.04em;
-    transition:color 0.3s;
-  }
-  .footer-links a:hover{color:#2C2C2A;text-decoration:underline}
-  .footer-links .sep{color:#B4B2A9;font-size:0.7rem;user-select:none;transition:color 0.3s}
-  .footer p{
-    font-size:0.75rem;
-    color:#B4B2A9;
-  }
-  .footer p a{color:#B4B2A9;transition:color 0.3s}
-
-  /* Dark mode */
-  body.dark{background:#1C1C1E;color:#E5E5E3}
-  body.dark .topbar-mark svg path{stroke:#E5E5E3}
-  body.dark .topbar-mark svg line{stroke:#E5E5E3}
-  body.dark .topbar-name{color:#E5E5E3}
-  body.dark .topbar-logo:hover{opacity:0.7}
-  body.dark .lang-btn{color:#5F5E5A}
-  body.dark .lang-btn:hover{color:#888780}
-  body.dark .lang-btn.active{color:#E5E5E3}
-  body.dark .lang-sep{color:#5F5E5A}
-  body.dark .theme-toggle:hover{background:rgba(255,255,255,0.06)}
-  body.dark .icon-sun{opacity:0;transform:rotate(90deg)}
-  body.dark .icon-moon{opacity:1;transform:rotate(0deg)}
-  body.dark .brand h1{color:#E5E5E3}
-  body.dark .brand .tagline{color:#B4B2A9}
-  body.dark .availability{background:rgba(255,255,255,0.03)}
-  body.dark .availability-label{color:#E5E5E3}
-  body.dark .availability-meta{color:#888780}
-  body.dark .description p{color:#B4B2A9}
-  body.dark .stats{border-top-color:rgba(255,255,255,0.06)}
-  body.dark .stats-text{color:#888780}
-  body.dark a{color:#B4B2A9}
-  body.dark a:hover{color:#E5E5E3}
-  body.dark .footer{border-top-color:rgba(255,255,255,0.06)}
-  body.dark .footer-links a{color:#888780}
-  body.dark .footer-links a:hover{color:#E5E5E3}
-  body.dark .footer-links .sep{color:#5F5E5A}
-  body.dark .footer p{color:#5F5E5A}
-  body.dark .footer p a{color:#5F5E5A}
-</style>
+<link rel="apple-touch-icon" href="/assets/jnk-icon.png">
+<script>(function(){var d=document.documentElement;try{var q=new URLSearchParams(location.search).get('lang');var l=(q==='en'||q==='ja')?q:localStorage.getItem('mukuma-lang');if(!l)l=(navigator.language||'').toLowerCase().indexOf('en')===0?'en':'ja';d.lang=l==='en'?'en':'ja';var t=localStorage.getItem('mukuma-theme');if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)d.classList.add('dark');}catch(e){}})();</script>
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
+<div class="wrap">
 
-<div class="topbar">
-  <a href="https://mukuma.com" class="topbar-logo">
-    <div class="topbar-mark">
-      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M13 8 L35 8 C37.76 8 40 10.24 40 13 L40 35 C40 37.76 37.76 40 35 40 L13 40 C10.24 40 8 37.76 8 35 L8 13 C8 10.24 10.24 8 13 8 Z" stroke="#2C2C2A" stroke-width="1.5" fill="none"/>
-        <line x1="24" y1="14" x2="24" y2="34" stroke="#2C2C2A" stroke-width="1.5" stroke-linecap="round" opacity="0.45"/>
-      </svg>
-    </div>
-    <span class="topbar-name">無垢間</span>
+<header class="site-header">
+  <a class="brand" href="/" aria-label="Mukuma">
+    <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M13 8 L35 8 C37.76 8 40 10.24 40 13 L40 35 C40 37.76 37.76 40 35 40 L13 40 C10.24 40 8 37.76 8 35 L8 13 C8 10.24 10.24 8 13 8 Z" stroke-width="1.5"/><line x1="24" y1="14" x2="24" y2="34" stroke-width="1.5" stroke-linecap="round" opacity="0.45"/></svg>
+    <span class="brand-jp">無垢間</span>
+    <span class="brand-en">MUKUMA</span>
   </a>
-  <div class="topbar-right">
-    <div class="lang-toggle" role="group" aria-label="Language">
-      <button class="lang-btn" data-lang="ja" aria-pressed="true">日本語</button>
-      <span class="lang-sep" aria-hidden="true">·</span>
-      <button class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
-    </div>
-    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">
-      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-        <circle cx="12" cy="12" r="4.5"/>
-        <line x1="12" y1="1.5" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22.5"/>
-        <line x1="4.2" y1="4.2" x2="6" y2="6"/><line x1="18" y1="18" x2="19.8" y2="19.8"/>
-        <line x1="1.5" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22.5" y2="12"/>
-        <line x1="4.2" y1="19.8" x2="6" y2="18"/><line x1="18" y1="6" x2="19.8" y2="4.2"/>
-      </svg>
-      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
-      </svg>
+  <nav class="site-nav" aria-label="Main">
+    <a href="#questions"><span data-l="ja">問いの例</span><span data-l="en">Questions</span></a>
+    <a href="#faq"><span data-l="ja">よくある質問</span><span data-l="en">FAQ</span></a>
+    <span class="lang" role="group" aria-label="Language">
+      <button type="button" data-set-lang="ja" lang="ja">日本語</button><span aria-hidden="true">·</span><button type="button" data-set-lang="en" lang="en">EN</button>
+    </span>
+    <button type="button" class="theme-toggle" aria-label="Toggle dark mode">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><line x1="12" y1="1.5" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22.5"/><line x1="4.2" y1="4.2" x2="6" y2="6"/><line x1="18" y1="18" x2="19.8" y2="19.8"/><line x1="1.5" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22.5" y2="12"/><line x1="4.2" y1="19.8" x2="6" y2="18"/><line x1="18" y1="6" x2="19.8" y2="4.2"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
     </button>
+    <a class="btn btn-small" href="https://apps.apple.com/app/id6769645780"><span data-l="ja">アプリを入手</span><span data-l="en">Get the app</span></a>
+  </nav>
+</header>
+
+<main>
+
+<section class="app-hero">
+  <div class="app-hero-text">
+    <div class="app-hero-id">
+      <img class="app-icon" src="/assets/jnk-icon.png" width="72" height="72" alt="">
+      <p>
+        <span data-l="ja">Jibun ni Kiku<br>iPhoneのための、1日1問の質問日記</span>
+        <span data-l="en">Jibun ni Kiku — “Ask yourself”<br>A daily question journal for iPhone</span>
+      </p>
+    </div>
+    <h1 lang="ja">自分に聞く</h1>
+    <p class="tagline"><span data-l="ja"><span class="nb">毎日ひとつの問いに、</span><span class="nb">自分の答えを。</span></span><span data-l="en">One question a day. Your own answer.</span></p>
+    <p class="lead">
+      <span data-l="ja">毎日、ひとつの問いが届きます。答えるのは自分の言葉で、自分のためだけに。書いたものがiPhoneの外に出ることはありません。</span>
+      <span data-l="en">Each day, one question arrives. You answer in your own words, for no one but yourself. Nothing leaves your iPhone.</span>
+    </p>
+    <div class="actions">
+      <a class="badge-link" href="https://apps.apple.com/app/id6769645780">
+        <img data-l="ja" src="/assets/app-store-badge-ja.svg" width="131" height="48" alt="App Storeからダウンロード">
+        <img data-l="en" src="/assets/app-store-badge-en.svg" width="144" height="48" alt="Download on the App Store">
+      </a>
+      <span class="small muted"><span data-l="ja">最初の7問は無料</span><span data-l="en">Free to start · First 7 questions free</span></span>
+    </div>
   </div>
-</div>
+  <div class="app-hero-phone" aria-hidden="true">
+    <div class="phone" lang="ja">
+      <div class="phone-main">
+        <p class="phone-date" data-today>12月29日（火）</p>
+        <p class="phone-question">お金の心配がなかったら、今の仕事続けてると思う？</p>
+        <div class="phone-rule"></div>
+        <p class="phone-placeholder">ここに書く...</p>
+      </div>
+      <div class="phone-save"><span>保存</span></div>
+      <div class="phone-tabs"><span>今日</span><span>記録</span><span>設定</span></div>
+    </div>
+  </div>
+</section>
 
-<div class="brand">
-  <h1>自分に聞く</h1>
-  <p class="tagline" data-lang-text data-ja="毎日ひとつの問いに、自分の答えを" data-en="One question a day. Your own answer.">毎日ひとつの問いに、自分の答えを</p>
-</div>
+<section class="questions" id="questions">
+  <h2 class="section-title"><span data-l="ja">こんな問いが届きます</span><span data-l="en">Questions like these</span></h2>
+  <p class="intro">
+    <span data-l="ja">親しい友人が聞いてくれるような、ふだんの言葉で。</span>
+    <span data-l="en">Written in everyday Japanese, the way a close friend would ask.</span>
+  </p>
+  <div class="q-grid">
+    <article class="card q-card">
+      <p class="label"><span data-l="ja">仕事</span><span data-l="en">仕事 · WORK</span></p>
+      <p class="q" lang="ja">お金の心配がなかったら、今の仕事続けてると思う？</p>
+      <p class="gloss" data-l="en">If money weren’t a worry, do you think you’d still be doing this job?</p>
+    </article>
+    <article class="card q-card">
+      <p class="label"><span data-l="ja">見てみぬふり</span><span data-l="en">見てみぬふり · AVOIDANCE</span></p>
+      <p class="q" lang="ja">「いつかやろう」って思ったまま、ずっと手をつけてないことは何？</p>
+      <p class="gloss" data-l="en">What have you been meaning to do “someday” but never started?</p>
+    </article>
+    <article class="card q-card">
+      <p class="label"><span data-l="ja">静かな誇り</span><span data-l="en">静かな誇り · QUIET PRIDE</span></p>
+      <p class="q" lang="ja">最近、自分を褒めたこと、ある？</p>
+      <p class="gloss" data-l="en">Have you recently told yourself “good job”?</p>
+    </article>
+    <article class="card q-card">
+      <p class="label"><span data-l="ja">いま、ここ</span><span data-l="en">いま、ここ · NOW</span></p>
+      <p class="q" lang="ja">今、頭の中で一番ひっかかってることは何？</p>
+      <p class="gloss" data-l="en">What’s the loudest sound in your head right now?</p>
+    </article>
+  </div>
+  <h3 class="themes-title"><span data-l="ja">180の問い・10のテーマ</span><span data-l="en">180 QUESTIONS · 10 THEMES</span></h3>
+  <ul class="chips">
+    <li><span lang="ja">仕事</span><span data-l="en"> Work</span></li>
+    <li><span lang="ja">人間関係</span><span data-l="en"> Relationships</span></li>
+    <li><span lang="ja">見てみぬふり</span><span data-l="en"> Avoidance</span></li>
+    <li><span lang="ja">本音</span><span data-l="en"> Aspiration</span></li>
+    <li><span lang="ja">後悔</span><span data-l="en"> Regret</span></li>
+    <li><span lang="ja">静かな誇り</span><span data-l="en"> Quiet pride</span></li>
+    <li><span lang="ja">不安・恐れ</span><span data-l="en"> Fear</span></li>
+    <li><span lang="ja">エネルギー</span><span data-l="en"> Energy</span></li>
+    <li><span lang="ja">自分らしさ</span><span data-l="en"> Identity</span></li>
+    <li><span lang="ja">いま、ここ</span><span data-l="en"> Now</span></li>
+  </ul>
+</section>
 
-<div class="availability">
-  <a href="https://apps.apple.com/app/id6769645780" class="app-store-badge-link" aria-label="自分に聞く - App Store">
-    <img class="app-store-badge" data-lang-img data-ja="/assets/app-store-badge-ja.svg" data-en="/assets/app-store-badge-en.svg" src="/assets/app-store-badge-ja.svg" alt="App Storeで入手">
+<section class="section cols">
+  <div>
+    <h3><span data-l="ja">あなただけのもの</span><span data-l="en">Yours alone</span></h3>
+    <p class="body">
+      <span data-l="ja">アカウントも、クラウドも、トラッキングもありません。答えはiPhoneの中だけに保存されます。</span>
+      <span data-l="en">No account, no cloud, no tracking. Your answers are stored only on your iPhone.</span>
+    </p>
+  </div>
+  <div>
+    <h3><span data-l="ja">支払いは一度だけ</span><span data-l="en">Pay once</span></h3>
+    <p class="body">
+      <span data-l="ja">¥980の買い切りです。サブスクリプションではありません。最初の7問は無料でお試しいただけます。</span>
+      <span data-l="en">¥980, one time. Not a subscription. The first 7 questions are free.</span>
+    </p>
+  </div>
+  <div>
+    <h3><span data-l="ja">続けなくても大丈夫</span><span data-l="en">Nothing to keep up</span></h3>
+    <p class="body">
+      <span data-l="ja">連続記録も、バッジもありません。書かない日があっても、何も起こりません。</span>
+      <span data-l="en">No streaks, no badges. Skip a day and nothing happens.</span>
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="section-title"><span data-l="ja">一日の流れ</span><span data-l="en">How a day goes</span></h2>
+  <ol class="steps">
+    <li>
+      <p class="num" aria-hidden="true">一</p>
+      <p class="step-title"><span data-l="ja">問いが届く</span><span data-l="en">A question arrives</span></p>
+      <p class="body"><span data-l="ja">1日に1回、あなたが選んだ時刻に。</span><span data-l="en">Once a day, at the time you choose.</span></p>
+    </li>
+    <li>
+      <p class="num" aria-hidden="true">二</p>
+      <p class="step-title"><span data-l="ja">答える</span><span data-l="en">You answer</span></p>
+      <p class="body"><span data-l="ja">一行でも、一ページでも。書いたそばから保存されます。</span><span data-l="en">One line or a full page. It saves as you write.</span></p>
+    </li>
+    <li>
+      <p class="num" aria-hidden="true">三</p>
+      <p class="step-title"><span data-l="ja">振り返る</span><span data-l="en">You look back</span></p>
+      <p class="body"><span data-l="ja">これまでの答えは日付ごとに残り、いつでも読み返せます。</span><span data-l="en">Past answers are kept by date, ready to reread whenever you like.</span></p>
+    </li>
+  </ol>
+</section>
+
+<section class="section" id="faq">
+  <h2 class="section-title"><span data-l="ja">よくある質問</span><span data-l="en">Common questions</span></h2>
+  <div class="faq">
+    <div>
+      <h3><span data-l="ja">サブスクリプションですか？</span><span data-l="en">Is it a subscription?</span></h3>
+      <p class="body"><span data-l="ja">いいえ。¥980の買い切りで、今後追加される問いも含めてすべてお使いいただけます。</span><span data-l="en">No. ¥980 once unlocks everything, including questions added later.</span></p>
+    </div>
+    <div>
+      <h3><span data-l="ja">答えはどこに保存されますか？</span><span data-l="en">Where are my answers kept?</span></h3>
+      <p class="body"><span data-l="ja">お使いのiPhoneの中だけです。サーバーに送られることはありません。</span><span data-l="en">Only on your iPhone. Nothing is sent to a server.</span></p>
+    </div>
+    <div>
+      <h3><span data-l="ja">無料の7問が終わったら？</span><span data-l="en">What happens after the 7 free questions?</span></h3>
+      <p class="body"><span data-l="ja">これまでに書いた答えは、そのまま読めます。新しい問いに答えるには、買い切りのご購入が必要です。</span><span data-l="en">Everything you wrote stays readable. Answering new questions needs the one-time unlock.</span></p>
+    </div>
+    <div>
+      <h3><span data-l="ja">英語には対応していますか？</span><span data-l="en">Is it in English?</span></h3>
+      <p class="body"><span data-l="ja">まだです。現在、問いは日本語のみです。英語版は近日公開予定です。</span><span data-l="en">Not yet. The questions are in Japanese today. An English version is coming soon.</span></p>
+    </div>
+  </div>
+  <p class="faq-more"><a href="/jibun-ni-kiku/support/"><span data-l="ja">サポートページを見る →</span><span data-l="en">More in Support →</span></a></p>
+</section>
+
+<section class="band">
+  <div>
+    <p class="band-title"><span data-l="ja"><span class="nb">今日の問いから、</span><span class="nb">はじめてみませんか。</span></span><span data-l="en">Start with today’s question.</span></p>
+    <p class="band-meta"><span data-l="ja">iPhone · 最初の7問は無料 · 買い切り ¥980</span><span data-l="en">iPhone · First 7 questions free · ¥980 once</span></p>
+  </div>
+  <a class="badge-link" href="https://apps.apple.com/app/id6769645780">
+    <img data-l="ja" src="/assets/app-store-badge-ja.svg" width="131" height="48" alt="App Storeからダウンロード">
+    <img data-l="en" src="/assets/app-store-badge-en.svg" width="144" height="48" alt="Download on the App Store">
   </a>
-  <p class="availability-meta" data-lang-text data-ja="iPhone" data-en="iPhone">iPhone</p>
-</div>
+</section>
 
-<!-- Japanese -->
-<div class="lang-content" data-lang="ja">
-  <div class="description">
-    <p>自分に聞くは、毎日ひとつの問いに、自分の答えを書き留めていく振り返りのアプリです。現在10のテーマから180の問い（約半年分）を収録しており、年間分への拡充を進めています。毎日新しい問いが届きます。</p>
-    <p>すべてのデータは、お使いのiPhone内にのみ保存されます。クラウドへの同期も、外部サーバーへの送信もありません。広告も、トラッキングもありません。</p>
-    <p>最初の7問は無料でお試しいただけます。その後は買い切り（¥980）でフルアクセスをご購入いただけます。今後追加される問いも、追加料金なしでご利用いただけます。</p>
-  </div>
-  <div class="stats">
-    <p class="stats-text">10のテーマ・180の問い</p>
-  </div>
-</div>
+</main>
 
-<!-- English -->
-<div class="lang-content" data-lang="en">
-  <div class="description">
-    <p>Jibun ni Kiku is a reflection app where you write your own answer to one question each day. The library currently spans 180 questions across 10 themes — about half a year's worth, with the full year's collection in development. A new question arrives every morning.</p>
-    <p>All data is stored locally on your iPhone only. No cloud sync, no external servers. No ads, no tracking.</p>
-    <p>The first 7 questions are free. After that, full access is available as a one-time purchase (¥980). Future question additions are included at no extra cost.</p>
-  </div>
-  <div class="stats">
-    <p class="stats-text">10 themes · 180 questions</p>
-  </div>
-</div>
-
-<div class="footer">
+<footer class="site-footer">
   <div class="footer-links">
-    <a href="/jibun-ni-kiku/support/" data-lang-text data-ja="サポート" data-en="Support">サポート</a>
-    <span class="sep" aria-hidden="true">·</span>
-    <a href="/jibun-ni-kiku/privacy/" data-lang-text data-ja="プライバシーポリシー" data-en="Privacy">プライバシーポリシー</a>
+    <a href="/jibun-ni-kiku/support/"><span data-l="ja">サポート</span><span data-l="en">Support</span></a>
+    <a href="/jibun-ni-kiku/privacy/"><span data-l="ja">プライバシーポリシー</span><span data-l="en">Privacy</span></a>
+    <a href="mailto:hello@mukuma.com">hello@mukuma.com</a>
   </div>
-  <p>© 2026 <a href="https://mukuma.com">Mukuma（無垢間）</a></p>
+  <span class="muted">© 2026 Mukuma（無垢間）</span>
+</footer>
+
 </div>
-
-<script>
-function toggleTheme(){
-  document.body.classList.toggle('dark');
-  localStorage.setItem('mukuma-theme', document.body.classList.contains('dark') ? 'dark' : 'light');
-}
-(function(){
-  var saved = localStorage.getItem('mukuma-theme');
-  if(saved){
-    if(saved === 'dark') document.body.classList.add('dark');
-  } else if(window.matchMedia('(prefers-color-scheme: dark)').matches){
-    document.body.classList.add('dark');
-  }
-})();
-
-(function(){
-  var langButtons = document.querySelectorAll('.lang-btn');
-  var langContents = document.querySelectorAll('.lang-content');
-  var langTexts = document.querySelectorAll('[data-lang-text]');
-  var langImgs = document.querySelectorAll('[data-lang-img]');
-
-  function setLang(lang){
-    langButtons.forEach(function(b){
-      var isActive = b.dataset.lang === lang;
-      b.classList.toggle('active', isActive);
-      b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-    });
-    langContents.forEach(function(c){
-      c.classList.toggle('active', c.dataset.lang === lang);
-    });
-    langTexts.forEach(function(el){
-      if(el.dataset[lang]) el.textContent = el.dataset[lang];
-    });
-    langImgs.forEach(function(el){
-      if(el.dataset[lang]) el.src = el.dataset[lang];
-    });
-    document.documentElement.setAttribute('lang', lang);
-    try{ localStorage.setItem('mukuma-lang', lang); }catch(e){}
-  }
-
-  var saved = null;
-  try{ saved = localStorage.getItem('mukuma-lang'); }catch(e){}
-  var initial = saved || (navigator.language && navigator.language.toLowerCase().startsWith('en') ? 'en' : 'ja');
-  setLang(initial);
-
-  langButtons.forEach(function(b){
-    b.addEventListener('click', function(){ setLang(b.dataset.lang); });
-  });
-})();
-</script>
+<script src="/assets/site.js" defer></script>
 </body>
 </html>
